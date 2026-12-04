@@ -160,39 +160,6 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }
 
-  /* ===== MUSIC BUTTON ===== */
-  .music-btn {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 56px;
-    height: 56px;
-    font-size: 22px;
-    border-radius: 50%;
-    cursor: pointer;
-    color: var(--accent);
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(110,231,255,0.5);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 0 20px rgba(110,231,255,0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    z-index: 20;
-  }
-  .music-btn:hover {
-    transform: scale(1.12);
-    box-shadow: 0 0 32px rgba(110,231,255,0.55);
-  }
-  .music-btn.playing { animation: pulse 1.8s infinite; }
-
-  @keyframes pulse {
-    0%   { box-shadow: 0 0 18px rgba(110,231,255,0.35); }
-    50%  { box-shadow: 0 0 34px rgba(110,231,255,0.75); }
-    100% { box-shadow: 0 0 18px rgba(110,231,255,0.35); }
-  }
-
   /* entrance animation */
   .game-card {
     animation: fadeUp 0.6s ease both;
@@ -219,20 +186,20 @@
 
 <div class="game-grid" id="gameGrid"></div>
 
+<!-- Background Music -->
 <audio id="bgMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music-btn" id="musicBtn" title="Play / Pause Music">🔊</button>
-
 <script>
+  // আপনার গেমের লিস্ট
   const games = [
     { img: "game1.jpg", name: "Tic-Tac-Toe", link: "https://majisubha936-ui.github.io/Tic-Tac-Toe/" },
-    { img: "game2.jpg", name: "Nion Hunter",   link: "https://majisubha936-ui.github.io/Nion-Hunter/" },
+    { img: "game2.jpg", name: "Nion Hunter", link: "https://majisubha936-ui.github.io/Nion-Hunter/" },
     { img: "game3.jpg", name: "Game Three", link: "https://example.com/game3" },
-    { img: "game4.jpg", name: "Game Four",  link: "https://example.com/game4" },
-    { img: "game5.jpg", name: "Game Five",  link: "https://example.com/game5" },
-    { img: "game6.jpg", name: "Game Six",   link: "https://example.com/game6" },
+    { img: "game4.jpg", name: "Game Four", link: "https://example.com/game4" },
+    { img: "game5.jpg", name: "Game Five", link: "https://example.com/game5" },
+    { img: "game6.jpg", name: "Game Six", link: "https://example.com/game6" },
     { img: "game7.jpg", name: "Game Seven", link: "https://example.com/game7" },
     { img: "game8.jpg", name: "Game Eight", link: "https://example.com/game8" }
   ];
@@ -257,24 +224,17 @@
     grid.appendChild(card);
   });
 
-  // music control
+  // ===== সাউন্ড সিস্টেম (অটো প্লে) =====
   const music = document.getElementById("bgMusic");
-  const btn = document.getElementById("musicBtn");
   music.volume = 0.5;
-
-  function updateBtn() {
-    const playing = !music.paused;
-    btn.textContent = playing ? "🔊" : "🔇";
-    btn.classList.toggle("playing", playing);
-  }
-
-  btn.addEventListener("click", () => {
-    if (music.paused) music.play().catch(()=>{});
-    else music.pause();
-    setTimeout(updateBtn, 50);
-  });
-
-  music.play().then(updateBtn).catch(() => { updateBtn(); });
+  
+  // ওয়েবসাইট ওপেন হলেই গান বাজানোর চেষ্টা করবে
+  music.play().catch(() => {});
+  
+  // ব্রাউজার ব্লক করলে, ইউজার প্রথম ক্লিক করলেই গান বাজবে
+  document.addEventListener("click", () => {
+    music.play().catch(() => {});
+  }, { once: true });
 </script>
 
 </body>
